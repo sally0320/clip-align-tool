@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>クリップピタッと一括修正</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Settings Section -->
+        <div class="section settings-section">
+            <div class="row">
+                <label for="baseTrack">基準トラック:</label>
+                <div class="track-input-group">
+                    <select id="baseTrackType">
+                        <option value="video">Video</option>
+                        <option value="audio">Audio</option>
+                    </select>
+                    <input type="number" id="baseTrack" value="1" min="1">
+                    <span>#</span>
+                </div>
+            </div>
+            <div class="row" style="flex-direction: column; align-items: flex-start;">
+                <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                    <label>対象トラック:</label>
+                    <button id="btnRefreshTracks" class="btn-small">🔄 更新</button>
+                </div>
+                <div id="targetTrackList" class="track-list">
+                    <span class="track-hint">「更新」を押してトラック一覧を取得</span>
+                </div>
+            </div>
+            <div class="row">
+                <label for="searchRangeFrames" title="指定フレーム数前後まで近傍クリップを探します">検索範囲フレーム数 (前後):</label>
+                <input type="number" id="searchRangeFrames" value="10" min="1">
+            </div>
+            <div class="row" style="flex-direction: column; align-items: flex-start;">
+                <label>マーカーの色:</label>
+                <div class="color-picker" id="markerColorPicker">
+                    <button class="color-swatch c-green" data-val="0"></button>
+                    <button class="color-swatch c-red" data-val="1"></button>
+                    <button class="color-swatch c-purple" data-val="2"></button>
+                    <button class="color-swatch c-orange" data-val="3"></button>
+                    <button class="color-swatch c-yellow" data-val="4"></button>
+                    <button class="color-swatch c-white" data-val="5"></button>
+                    <button class="color-swatch c-blue" data-val="6"></button>
+                    <button class="color-swatch c-cyan selected" data-val="7"></button>
+                </div>
+            </div>
+            <div class="row checkbox-row">
+                <label>
+                    <input type="checkbox" id="clearBeforeExecute" checked>
+                    実行前に既存マーカーをクリア
+                </label>
+            </div>
+        </div>
+
+        <!-- Buttons Section -->
+        <div class="section buttons-section">
+            <button id="btnDetect" class="btn blue">🔍 ズレ検出 & マーカー打ち</button>
+            <button id="btnClear" class="btn gray">🧹 マーカーをクリア</button>
+            <button id="btnFix" class="btn green">✅ ズレを一括修正</button>
+            <button id="btnRestore" class="btn orange" disabled>↩ 修正を元に戻す</button>
+        </div>
+
+        <!-- Log Section -->
+        <div class="section log-section">
+            <div class="log-header">
+                <span>ログ</span>
+                <button id="btnClearLog" class="btn-small">クリア</button>
+            </div>
+            <div id="logArea" class="log-area"></div>
+        </div>
+    </div>
+
+    <script src="js/CSInterface.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
